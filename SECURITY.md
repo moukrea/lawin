@@ -8,4 +8,4 @@ Use only published packages from the [release page](https://github.com/moukrea/l
 
 ## Reporting an issue
 
-Please send a minimal description, platform and version to [nebul. support](mailto:support@nebul.earth) with “lawin security” as the subject. Use fictional data for reproduction. Never include sign-in codes, pairing links, personal financial data or passphrases.
+Please send a minimal description, platform and version to [lawin security](mailto:security@lawin.one) with “lawin security” as the subject. Use fictional data for reproduction. Never include sign-in codes, pairing links, personal financial data or passphrases.
