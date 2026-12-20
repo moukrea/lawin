@@ -1,0 +1,145 @@
+name: lawin native checks
+run-name: lawin ${{ inputs.platform }} at ${{ inputs.sha }}
+# Generated distribution mirror. Edit the source in lawin-src/ops/public first.
+# The owner dispatches this workflow from main. Read keys live only in the
+# branch-restricted private-inputs environment. No token can publish a release.
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Exact 40-character commit of lawin-src main
+        required: true
+        type: string
+      platform:
+        description: Standard hosted runners
+        required: true
+        type: choice
+        default: all
+        options: [all, linux, android, windows, macos, ios]
+permissions: {}
+cache-mode: none
+concurrency:
+  group: native-${{ inputs.sha }}-${{ inputs.platform }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'moukrea/lawin' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      runners: ${{ steps.plan.outputs.runners }}
+    steps:
+      - id: plan
+        name: Select a fixed matrix and require a full revision
+        env:
+          SHA: ${{ inputs.sha }}
+          PLATFORM: ${{ inputs.platform }}
+        shell: python
+        run: |
+          import json, os, re
+          if not re.fullmatch('[a-f0-9]{40}',os.environ['SHA']):
+              raise SystemExit('A full commit is required')
+          names = {'linux':'ubuntu-24.04','android':'ubuntu-24.04','windows':'windows-2025','macos':'macos-26','ios':'macos-26'}
+          target = os.environ['PLATFORM']
+          plan = [{'platform':k, 'runner':v} for k,v in names.items() if target in ('all',k)]
+          if not plan:
+              raise SystemExit('Unknown target')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('runners='+json.dumps({'include':plan}),file=out)
+  native:
+    name: ${{ matrix.platform }}
+    needs: plan
+    environment: private-inputs
+    permissions: {}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.runners) }}
+    timeout-minutes: 110
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      CARGO_TERM_COLOR: never
+      RUSTUP_TOOLCHAIN: '1.91.1'
+      LAW_PLATFORM: ${{ matrix.platform }}
+      LAW_REVISION: ${{ inputs.sha }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch the tip of the private source repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: moukrea/lawin-src
+          ref: main
+          fetch-depth: 1
+          ssh-key: ${{ secrets.SOURCE_READ_KEY }}
+          persist-credentials: false
+          show-progress: false
+      - name: Check revision before building
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$LAW_REVISION"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - name: Fetch locked crates and discard the read key
+        env:
+          READ_KEY: ${{ secrets.NEBUL_SRC_READ_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$READ_KEY"
+          tmp=$(mktemp -d)
+          if [ "$RUNNER_OS" = Windows ]; then tmp=$(cygpath -m "$tmp"); fi
+          key="$tmp/key"
+          trap 'rm -- "$key" "$tmp/hosts" "$tmp/fetch.log"; rmdir "$tmp"' EXIT
+          printf '%s\n' "$READ_KEY" > "$key"
+          unset READ_KEY
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$tmp/hosts"
+          export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$tmp/hosts' -i '$key'"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=url.git@github.com:moukrea/nebul-src.insteadOf GIT_CONFIG_VALUE_0=https://github.com/moukrea/nebul-src
+          if ! cargo fetch --locked > "$tmp/fetch.log" 2>&1; then
+            echo '::error::Locked dependency fetch failed'
+            grep -q 'Permission denied' "$tmp/fetch.log" && echo '::error::Check the shared read key'
+            grep -q 'Host key verification' "$tmp/fetch.log" && echo '::error::Verify the GitHub host key'
+            grep -q 'lock file' "$tmp/fetch.log" && echo '::error::Check the lock file'
+            exit 1
+          fi
+          echo 'CARGO_NET_OFFLINE=true' >> "$GITHUB_ENV"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.11.0'
+          package-manager-cache: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test, build and seal the private results
+        env:
+          REVIEW_RECIPIENT: ${{ vars.REVIEW_RECIPIENT }}
+        run: python scripts/ci/native.py
+      - name: Keep only encrypted review results for one day
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lawin-${{ matrix.platform }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/review.age
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  verdict:
+    needs: [plan, native]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - env:
+          PLAN: ${{ needs.plan.result }}
+          NATIVE: ${{ needs.native.result }}
+        run: test "$PLAN" = success && test "$NATIVE" = success
