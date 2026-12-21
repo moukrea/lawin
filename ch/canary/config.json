@@ -1,0 +1,44 @@
+{
+  "apk": {
+    "android-aarch64": {
+      "file": "lawin-v0.1.5-android-aarch64.apk",
+      "sha256": "a9874613aab7c32a27f7c445bca26e52e8b89e23358c6fa11cd8037c928bb75a",
+      "size": 23244113
+    }
+  },
+  "channel": "canary",
+  "deb": {
+    "linux-x86_64": {
+      "file": "lawin-v0.1.5-linux-x86_64.deb",
+      "sha256": "39df1f52468a6f204a763f29c3b2f3110b7cd28a55ec6b228d6bc5b14fa187da",
+      "size": 23021294
+    }
+  },
+  "dmg": {
+    "macos-aarch64": {
+      "file": "lawin-v0.1.5-macos-aarch64-adhoc.dmg",
+      "sha256": "627ae33637fcc7c2b83e9c57c0772acf50336db001530282b9d2f9f62c40dfb9",
+      "size": 22536429
+    }
+  },
+  "lawin": "lawin-v0.1.5",
+  "nsis": {
+    "windows-x86_64": {
+      "file": "lawin-v0.1.5-windows-x86_64-unsigned.exe",
+      "sha256": "15ba59debd320c1804bc8ce7bc53b5d191860cdbc8689735a7881297e1a4d530",
+      "size": 20192766
+    }
+  },
+  "page": "https://lawin.one/",
+  "releaseSource": "89e15c83ac09510eb6160eeae281b2317c9474c2",
+  "repository": "moukrea/lawin",
+  "rpm": {
+    "linux-x86_64": {
+      "file": "lawin-v0.1.5-linux-x86_64.rpm",
+      "sha256": "923191e058330a425e92f53afe15d3aa2006efd09c70be0811f10f73acb062a1",
+      "size": 23023890
+    }
+  },
+  "schema": 1,
+  "version": 1
+}
