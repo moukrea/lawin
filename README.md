@@ -23,12 +23,18 @@ Open lawin, give the device a name and sign in with the address of your **nebul.
 
 Version 0.1.5 introduces signed public preview updates. Upgrade earlier trials manually once. With an unlocked space, lawin checks for a newer version at launch and every 15 minutes while open. Change this in **Settings → Updates**. When you select an update, lawin downloads the package, verifies it and asks the operating system to open it. Android may ask you to allow installations from lawin. Return to the app and choose **Update** again.
 
+## Reading receipts
+
+For a long receipt, take consecutive photos from top to bottom. Keep about three lines in common. Choose **Done** after the last shot, then check the corners of each section. Always check the names, charges, discounts and final total before posting.
+
+Tap a code or **Links** to review product information in your own space. The food and hardware indexes work offline. Visits to store and manufacturer websites are optional. A search sends the selected code or up to three approved product words. The website can see your IP address. Check the pack and variant in any search result. The receipt controls the charge.
+
 ## Distribution and sources
 
 This is the distribution repository for [lawin](https://lawin.one) by [nebul.](https://nebul.earth). The application source remains private during early access. Manually started checks here build a reviewed revision in isolated runners. Their results are encrypted for the release owner. The release signing keys stay outside CI.
 
 The application uses [AGPL-3.0-only](LICENSE). Each public preview includes the third-party notices and the original registry source archives for components under the Mozilla Public License 2.0. The separate `products.json` data file is derived from [Open Food Facts](https://world.openfoodfacts.org/) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with individual records under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).
 
-Starting with 0.1.8, the separate `hardware.json` index is derived from [Nudger / open4good](https://nudger.fr/opendata/gtin) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Each entry maps a product code to a brand and description. It contains no receipt data.
+Starting with 0.1.9, the separate `hardware.json` index is derived from [Nudger / open4good](https://nudger.fr/opendata/gtin) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Each entry maps a product code to a brand and description. It contains no receipt data.
 
 For help, write to [support@lawin.one](mailto:support@lawin.one). For privacy questions, use [privacy@lawin.one](mailto:privacy@lawin.one). Never include a sign-in code, a private invitation or a picture of a real receipt.
