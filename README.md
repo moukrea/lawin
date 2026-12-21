@@ -19,9 +19,17 @@ These are early-access builds. Make an encrypted backup before upgrading. Check 
 
 Open lawin, give the device a name and sign in with the address of your **nebul.** account. Enter the six-digit code sent to your email address and, if enabled, your authenticator code. Shared online services require an invitation for lawin. You can continue without an account and sign in later in **Settings → nebul. account**. An existing private space keeps its own unlock method. Joining a group on a new device requires approval by an authorised member.
 
+### Returning on Android
+
+From 0.1.10, if you signed in with nebul. and Android protects your local key, lawin opens your group directly. If you have more than one, choose a group from **My groups**. Use **Settings → Switch accounts** to change accounts. A deliberate lock or a local passphrase still requires unlocking.
+
+Your current screen can be visible in recent apps. You can hide the preview and turn off direct opening in **Settings → Security and backup**.
+
 ## Updates
 
-Version 0.1.5 introduces signed public preview updates. Upgrade earlier trials manually once. With an unlocked space, lawin checks for a newer version at launch and every 15 minutes while open. Change this in **Settings → Updates**. When you select an update, lawin downloads the package, verifies it and asks the operating system to open it. Android may ask you to allow installations from lawin. Return to the app and choose **Update** again.
+Signed preview updates are available from 0.1.5. Upgrade earlier trials manually once. From 0.1.10, lawin checks when you open your profile, every six hours while it stays open and on return if the last check was at least five minutes ago. You can also check manually or turn automatic checks off in **Settings → Updates**.
+
+Choose **Update** on the banner to download the package. After verifying it, lawin asks the operating system to open it. Android may ask you to allow installations from lawin. Return to the app and choose **Update** again. Confirm the installation in Android.
 
 ## Reading receipts
 
