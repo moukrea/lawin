@@ -35,7 +35,9 @@ Choose **Update** on the banner to download the package. After verifying it, law
 
 For a long receipt, take consecutive photos from top to bottom. Keep about three lines in common. Choose **Done** after the last shot, then check the corners of each section. Always check the names, charges, discounts and final total before posting.
 
-Tap a code or **Links** to review product information in your own space. The food and hardware indexes work offline. Visits to store and manufacturer websites are optional. A search sends the selected code or up to three approved product words. The website can see your IP address. Check the pack and variant in any search result. The receipt controls the charge.
+lawin checks the shop, barcode, words and pack size automatically on your device. A suggested product stays open for correction. If several variants fit, tap the item to compare them. The price comes from the receipt.
+
+When a direct product or manufacturer link appears, one tap opens it in your browser. The site sees the page, your IP address and any active browser session. You can turn off product links in settings and still identify products offline. Optional Open Food Facts lookups and image requests are controlled separately.
 
 ## Distribution and sources
 
