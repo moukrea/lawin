@@ -29,4 +29,6 @@ This is the distribution repository for [lawin](https://lawin.one) by [nebul.](h
 
 The application uses [AGPL-3.0-only](LICENSE). Each public preview includes the third-party notices and the original registry source archives for components under the Mozilla Public License 2.0. The separate `products.json` data file is derived from [Open Food Facts](https://world.openfoodfacts.org/) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with individual records under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).
 
+Starting with 0.1.8, the separate `hardware.json` index is derived from [Nudger / open4good](https://nudger.fr/opendata/gtin) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Each entry maps a product code to a brand and description. It contains no receipt data.
+
 For help, write to [support@lawin.one](mailto:support@lawin.one). For privacy questions, use [privacy@lawin.one](mailto:privacy@lawin.one). Never include a sign-in code, a private invitation or a picture of a real receipt.
