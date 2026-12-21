@@ -1,42 +1,42 @@
 {
   "apk": {
     "android-aarch64": {
-      "file": "lawin-v0.1.7-android-aarch64.apk",
-      "sha256": "fc42e4a3289111d350dace2d42b7a4b610185fe035b6ca835a6cdf17184da504",
-      "size": 23294218
+      "file": "lawin-v0.1.9-android-aarch64.apk",
+      "sha256": "822fbe30427baf2428fbd89557b08c97f3ba2a83ffeca6f042381cdd1821a95d",
+      "size": 25071882
     }
   },
   "channel": "canary",
   "deb": {
     "linux-x86_64": {
-      "file": "lawin-v0.1.7-linux-x86_64.deb",
-      "sha256": "92e324aaaf2edb493b36d00ec71b373342d9535f2c07077e1ec7106641725c93",
-      "size": 23029842
+      "file": "lawin-v0.1.9-linux-x86_64.deb",
+      "sha256": "9186317faa98849f640bc0810591ef1d6f87a7639a8e51d0e2d6245c82fd7fd2",
+      "size": 24797476
     }
   },
   "dmg": {
     "macos-aarch64": {
-      "file": "lawin-v0.1.7-macos-aarch64-adhoc.dmg",
-      "sha256": "2c2d7389f80d3f94656d2918634711f241995a1136bc371f723343e54a23fbea",
-      "size": 22575264
+      "file": "lawin-v0.1.9-macos-aarch64-adhoc.dmg",
+      "sha256": "7e91e79520521af3444720f683831ab94f2ac4a5cf639df2c629e64d3e812d0b",
+      "size": 25114570
     }
   },
-  "lawin": "lawin-v0.1.7",
+  "lawin": "lawin-v0.1.9",
   "nsis": {
     "windows-x86_64": {
-      "file": "lawin-v0.1.7-windows-x86_64-unsigned.exe",
-      "sha256": "4d66a291c5fa2f8a21f27506a00b6d362d6771b2a9ab306c40fb4d7237f10be3",
-      "size": 20210175
+      "file": "lawin-v0.1.9-windows-x86_64-unsigned.exe",
+      "sha256": "fbea260f90482ec90a95f9240ca882a5dae75ee0423ccb296d98fd296352cc44",
+      "size": 21949331
     }
   },
   "page": "https://lawin.one/",
-  "releaseSource": "6c6d59963c238a3c2a4fcc79664ee81cba1eebbc",
+  "releaseSource": "903e06fcb86423936cd93386f4f2d8a9c7cffadd",
   "repository": "moukrea/lawin",
   "rpm": {
     "linux-x86_64": {
-      "file": "lawin-v0.1.7-linux-x86_64.rpm",
-      "sha256": "b5f20a02c47e0fbf25f87f5a2ecce50676d6689d2563b5cb2ea64c939975e473",
-      "size": 23031178
+      "file": "lawin-v0.1.9-linux-x86_64.rpm",
+      "sha256": "e6307a73d97516c5ee2568097e866c5d18ae7f123d5e71d7fc6db5bc14ff00fe",
+      "size": 24799741
     }
   },
   "schema": 1,
