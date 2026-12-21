@@ -2,25 +2,31 @@
 
 Split a receipt, share household expenses and see who owes what. The app reads receipts on your device. Review a purchase and choose what the group can see before sharing it.
 
-This is the distribution repository for [lawin](https://lawin.one) by [nebul.](https://nebul.earth). The first public version is in preparation.
+## Install the preview
 
-## Install a private trial
+Get the [Android APK](https://lawin.one/android), [choose another installer](https://lawin.one/#availability) or open the [GitHub releases](https://github.com/moukrea/lawin/releases). Downloads are public. You can try the €45 receipt, scan purchases and work on a local network without an account.
 
-Sign in to your [nebul. account](https://nebul.earth/account) and scroll to **lawin**. This section appears when the account has an invitation. No GitHub login is needed. Choose the file for your device.
-
-| Device | In the lawin section | Package |
+| Device | Package | Before installing |
 | --- | --- | --- |
-| Android ARM64 | Download for Android | Signed APK |
-| Linux x64 | Try it on a computer | DEB or RPM |
-| Windows x64 | Try it on a computer | EXE |
-| Mac with Apple silicon | Try it on a computer | DMG |
+| Android ARM64 | Signed APK | Android 7.0 or later. Open the APK over the installed version to keep your data. |
+| Linux x64 | DEB or RPM | Choose the package for your distribution. The packages are unsigned. |
+| Windows x64 | EXE | The installer has no Windows publisher signature. |
+| Mac with Apple silicon | DMG | Local ad hoc signature, without Apple notarisation. |
 
-Make an encrypted backup before upgrading. Keep the existing app installed when opening the new Android APK. The desktop builds are for testing. Linux and Windows packages are unsigned. The Mac app is signed locally and has no Apple notarisation. Respect system warnings. There is no iPhone installer in this trial.
+These are early-access builds. Make an encrypted backup before upgrading. Check the [file and the publisher](SECURITY.md) and respect system warnings. No iPhone installer is distributed here.
 
-Open lawin and try the €45 receipt without signing in. For your own expenses, create a private space. Choose **Link my nebul. account** to use an eligible account inside the app. A browser login only gives you access to the downloads.
+## Connect a device
 
-For help, write to [support@lawin.one](mailto:support@lawin.one). For privacy questions, use [privacy@lawin.one](mailto:privacy@lawin.one). Never include a sign-in code or unlock phrase.
+Open lawin, give the device a name and sign in with the address of your **nebul.** account. Enter the six-digit code sent to your email address and, if enabled, your authenticator code. Shared online services require an invitation for lawin. You can continue without an account and sign in later in **Settings → nebul. account**. An existing private space keeps its own unlock method. Joining a group on a new device requires approval by an authorised member.
 
-## Before installing
+## Updates
 
-Check the platform, package signature and SHA-256 digest. See [verification instructions](SECURITY.md). Never paste an invitation link, a private backup or a screenshot of a real receipt in a public discussion. The [public release list](https://github.com/moukrea/lawin/releases) will show published builds when they become available.
+Version 0.1.5 introduces signed public preview updates. Upgrade earlier trials manually once. With an unlocked space, lawin checks for a newer version at launch and every 15 minutes while open. Change this in **Settings → Updates**. When you select an update, lawin downloads the package, verifies it and asks the operating system to open it. Android may ask you to allow installations from lawin. Return to the app and choose **Update** again.
+
+## Distribution and sources
+
+This is the distribution repository for [lawin](https://lawin.one) by [nebul.](https://nebul.earth). The application source remains private during early access. Manually started checks here build a reviewed revision in isolated runners. Their results are encrypted for the release owner. The release signing keys stay outside CI.
+
+The application uses [AGPL-3.0-only](LICENSE). Each public preview includes the third-party notices and the original registry source archives for components under the Mozilla Public License 2.0. The separate `products.json` data file is derived from [Open Food Facts](https://world.openfoodfacts.org/) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with individual records under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).
+
+For help, write to [support@lawin.one](mailto:support@lawin.one). For privacy questions, use [privacy@lawin.one](mailto:privacy@lawin.one). Never include a sign-in code, a private invitation or a picture of a real receipt.

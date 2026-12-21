@@ -4,11 +4,27 @@ Review which device and group an invitation refers to. Compare the verification 
 
 Keep an encrypted backup and its passphrase separately. A readable group export is unsuitable for private backup. A nebul. account cannot replace the last lost copy of a group.
 
-Obtain private trials from the lawin section of your [nebul. account](https://nebul.earth/account). Public editions will appear on the [release page](https://github.com/moukrea/lawin/releases). Entering a payment in lawin does not transfer money. Approve a transfer only in your own payment app after checking its details.
+Download public previews from the [release page](https://github.com/moukrea/lawin/releases) or [lawin.one](https://lawin.one/#availability). Entering a payment in lawin does not transfer money. Approve a transfer only in your own payment app after checking its details.
 
-## Checking a private trial
+## Checking a public preview
 
-The Android release certificate has SHA-256 fingerprint `262d78208794bd1ca1ef1dd62085f37f6483d3cc23fb100e3a8d5f81a208f369`. For trial packages from version 0.1.1, the signed list is `canary.json`. Under **Verify downloads**, download the list and its matching `canary.sig`. Obtain [the public key](lawin-canary.pub) independently from this repository. Save the raw key file alongside the list and signature. With OpenSSL 3, run
+The Android release certificate has SHA-256 fingerprint `262d78208794bd1ca1ef1dd62085f37f6483d3cc23fb100e3a8d5f81a208f369`. Use the Android SDK's `apksigner verify --verbose --print-certs` on the APK to check this fingerprint and its signature.
+
+For GitHub previews starting with version 0.1.5, obtain [lawin-update.pub](lawin-update.pub) independently. The SHA-256 of that PEM file with LF line endings is `2bdf3101a4ba5372707b963caeb4119cb0f7d2a801bc70321fd9e34fbc8e5f21`. From the same release download config.json, config.sig, SHA256SUMS, SHA256SUMS.sig and your installer. Use OpenSSL 3 to check the two signed files.
+
+```sh
+openssl pkeyutl -verify -pubin -inkey lawin-update.pub -rawin -in config.json -sigfile config.sig
+openssl pkeyutl -verify -pubin -inkey lawin-update.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
+sha256sum --ignore-missing --check SHA256SUMS
+```
+
+Check for two successful signature verifications and an explicit OK for the installer you downloaded. The signed list must match your device, version, file name, size and digest. The public trial channel is `canary`. The client checks this same signed metadata at [lawin.one](https://lawin.one/ch/canary/config.json). Missing files, outdated versions, tampered packages or an unrecognised publisher must stop the update.
+
+The site receives the IP address and app version on each check. Downloads contact GitHub and its storage network only on request. No invitation, financial record or account credential is needed for either step. The device verifies what it receives. A provider could still delay an announcement.
+
+## Checking the alternative account download
+
+The lawin section of your [nebul. account](https://nebul.earth/account) uses a separate signing identity. For trial packages from version 0.1.1, the signed list is `canary.json`. Under **Verify downloads**, download the list and its matching `canary.sig`. Obtain [the public key](lawin-canary.pub) independently from this repository. Save the raw key file alongside the list and signature. With OpenSSL 3, run
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey lawin-canary.pub -rawin -in canary.json -sigfile canary.sig
