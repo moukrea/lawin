@@ -16,6 +16,11 @@ on:
         type: choice
         default: all
         options: [all, linux, android, windows, macos, ios]
+      desktop_image:
+        description: Standard Apple Silicon image for the macOS desktop job
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-15]
 permissions: {}
 cache-mode: none
 concurrency:
@@ -35,12 +40,17 @@ jobs:
         env:
           SHA: ${{ inputs.sha }}
           PLATFORM: ${{ inputs.platform }}
+          DESKTOP_IMAGE: ${{ inputs.desktop_image }}
         shell: python
         run: |
           import json, os, re
           if not re.fullmatch('[a-f0-9]{40}',os.environ['SHA']):
               raise SystemExit('A full commit is required')
           names = {'linux':'ubuntu-24.04','android':'ubuntu-24.04','windows':'windows-2025','macos':'macos-26','ios':'macos-26'}
+          image = os.environ['DESKTOP_IMAGE'] or 'macos-26'
+          if image not in ('macos-26', 'macos-15'):
+              raise SystemExit('Unknown desktop image')
+          names['macos'] = image
           target = os.environ['PLATFORM']
           plan = [{'platform':k, 'runner':v} for k,v in names.items() if target in ('all',k)]
           if not plan:
