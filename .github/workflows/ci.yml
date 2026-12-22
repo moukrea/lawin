@@ -203,6 +203,19 @@ jobs:
             grep -q 'not our ref' "$tmp/fetch.log" && echo '::error::Push this commit to the source repository first'
             exit 1
           fi
+          # One suite updates from the previous release. The newest description of a release names its revision.
+          previous='' named='\[previous\][^[]*revision = "([0-9a-f]{40})"'
+          for file in $(ls ops/releases/*.toml 2> /dev/null | sort -V); do
+            if [[ $(< "$file") =~ $named ]]; then previous=${BASH_REMATCH[1]}; fi
+          done
+          if [ -n "$previous" ]; then
+            if ! {
+              git fetch --quiet --no-tags --depth 1 git@github.com:moukrea/lawin-src.git "$previous" &&
+              git worktree add --quiet .local/previous --detach FETCH_HEAD
+            } > "$tmp/fetch.log" 2>&1; then
+              echo '::warning::Previous release fetch failed, its suite will not run'
+            fi
+          fi
       - name: Check revision before building
         run: |
           set -euo pipefail
@@ -231,6 +244,11 @@ jobs:
             grep -q 'Host key verification' "$tmp/fetch.log" && echo '::error::Verify the GitHub host key'
             grep -q 'lock file' "$tmp/fetch.log" && echo '::error::Check the lock file'
             exit 1
+          fi
+          if [ -d .local/previous ]; then
+            if ! cargo fetch --locked --manifest-path .local/previous/Cargo.toml > "$tmp/fetch.log" 2>&1; then
+              echo '::warning::Dependency fetch of the previous release failed, its suite will not run'
+            fi
           fi
           echo 'CARGO_NET_OFFLINE=true' >> "$GITHUB_ENV"
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
