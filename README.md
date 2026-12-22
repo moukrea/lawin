@@ -35,7 +35,7 @@ Choose **Update** on the banner to download the package. After verifying it, law
 
 For a long receipt, take consecutive photos from top to bottom. Keep about three lines in common. Choose **Done** after the last shot, then check the corners of each section. Always check the names, charges, discounts and final total before posting.
 
-lawin checks the shop, barcode, words and pack size automatically on your device. A suggested product stays open for correction. If several variants fit, tap the item to compare them. The price comes from the receipt.
+lawin checks the shop, barcode, words and pack size automatically on your device. A suggested product stays open for correction. If several variants fit, tap **Compare products** to compare them. The price comes from the receipt.
 
 When a direct product or manufacturer link appears, one tap opens it in your browser. The site sees the page, your IP address and any active browser session. You can turn off product links in settings and still identify products offline. Optional Open Food Facts lookups and image requests are controlled separately.
 
@@ -43,7 +43,9 @@ When a direct product or manufacturer link appears, one tap opens it in your bro
 
 This is the distribution repository for [lawin](https://lawin.one) by [nebul.](https://nebul.earth). The application source remains private during early access. Manually started checks here build a reviewed revision in isolated runners. Their results are encrypted for the release owner. The release signing keys stay outside CI.
 
-The application uses [AGPL-3.0-only](LICENSE). Each public preview includes the third-party notices and the original registry source archives for components under the Mozilla Public License 2.0. The separate `products.json` data file is derived from [Open Food Facts](https://world.openfoodfacts.org/) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with individual records under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/).
+The application uses [AGPL-3.0-only](LICENSE). Each public preview includes the third-party notices and the original registry source archives for components under the Mozilla Public License 2.0.
+
+The separate `products.json` database is derived from [Open Food Facts](https://world.openfoodfacts.org/). Starting with 0.1.12 it also includes [Open Beauty Facts](https://world.openbeautyfacts.org/) and [Open Products Facts](https://world.openproductsfacts.org/). The database is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with individual records under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). The matching product directory is recorded in the download. Entries tagged `obf` are from Open Beauty Facts, `opf` from Open Products Facts, and untagged entries from Open Food Facts.
 
 Starting with 0.1.9, the separate `hardware.json` index is derived from [Nudger / open4good](https://nudger.fr/opendata/gtin) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Each entry maps a product code to a brand and description. It contains no receipt data.
 
