@@ -31,13 +31,23 @@ Signed preview updates are available from 0.1.5. Upgrade earlier trials manually
 
 Choose **Update** on the banner to download the package. After verifying it, lawin asks the operating system to open it. Android may ask you to allow installations from lawin. Return to the app and choose **Update** again. Confirm the installation in Android.
 
+On Android 9 and 10, the updater refuses every package up to and including 0.1.14. Download the new version from [lawin.one](https://lawin.one/#availability) once and open it over the installed one. The updater of 0.1.15 is corrected.
+
+Up to and including 0.1.14, the updater gives up when the package has not arrived within 120 seconds. On a slow connection, download it from [lawin.one](https://lawin.one/#availability) and open it over the installed version. From 0.1.15, there is no such limit and an interrupted download continues where it stopped.
+
 ## Reading receipts
 
-For a long receipt, take consecutive photos from top to bottom. Keep about three lines in common. Choose **Done** after the last shot, then check the corners of each section. Always check the names, charges, discounts and final total before posting.
+Scan a receipt with the camera, or open a photo, a screenshot or a PDF. For a long receipt, take consecutive photos from top to bottom. Keep about three lines in common. Choose **Done** after the last shot, then check the corners of each section. Always check the names, charges, discounts and final total before posting.
 
-lawin checks the shop, barcode, words and pack size automatically on your device. A suggested product stays open for correction. If several variants fit, tap **Compare products** to compare them. The price comes from the receipt.
+lawin looks for each product on your device. It uses a printed barcode if there is one, or else the words, the pack size and the shop. No receipt is sent to recognise a product. From 0.1.15, it also compares the price, and applies what it learned from public receipts and shelf labels about the way shops shorten names. The line then shows the result.
 
-When a direct product or manufacturer link appears, one tap opens it in your browser. The site sees the page, your IP address and any active browser session. You can turn off product links in settings and still identify products offline. Optional Open Food Facts lookups and image requests are controlled separately.
+- A tick marks an identified product and the group sees its name.
+- **Likely** marks a probable product on this device only. The group reads the printed label until you choose.
+- When several products fit, choose one on the line. The arrow at the end of the line opens the other choices and a search.
+
+**See what the group will receive** shows the names before you post. Any name can be wrong, even with a tick. Choose **This is the wrong product** to return to the printed label. A product can also be missing from the lists. The price always comes from the receipt.
+
+When a product has a page, one tap on the picture of its line opens it in your browser. It is nearly always the page of an open product database. From 0.1.15, it is the page of the shop of the purchase for 289 products at Carrefour, 95 at E.Leclerc and 13 at Intermarché. Contributors to Open Food Facts and its sister databases recorded these addresses. Some pages are only suggestions. The site sees the page, your IP address and any active browser session. You can turn off **Product page links** in settings and still identify products offline. Optional Open Food Facts lookups and image requests are controlled separately.
 
 ## Distribution and sources
 
@@ -45,7 +55,11 @@ This is the distribution repository for [lawin](https://lawin.one) by [nebul.](h
 
 The application uses [AGPL-3.0-only](LICENSE). Each public preview includes the third-party notices and the original registry source archives for components under the Mozilla Public License 2.0.
 
-The separate `products.json` database is derived from [Open Food Facts](https://world.openfoodfacts.org/). Starting with 0.1.12 it also includes [Open Beauty Facts](https://world.openbeautyfacts.org/) and [Open Products Facts](https://world.openproductsfacts.org/). The database is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with individual records under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). The matching product directory is recorded in the download. Entries tagged `obf` are from Open Beauty Facts, `opf` from Open Products Facts, and untagged entries from Open Food Facts.
+The separate `products.json` database is derived from [Open Food Facts](https://world.openfoodfacts.org/). Starting with 0.1.12 it also includes [Open Beauty Facts](https://world.openbeautyfacts.org/) and [Open Products Facts](https://world.openproductsfacts.org/), and starting with 0.1.15 [Open Pet Food Facts](https://world.openpetfoodfacts.org/). [Open Prices](https://prices.openfoodfacts.org/) helps to select the products. The database is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with individual records under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). The matching product directory is recorded in the download. Entries tagged `obf` are from Open Beauty Facts, `opf` from Open Products Facts, `opff` from Open Pet Food Facts, and untagged entries from Open Food Facts.
+
+Starting with 0.1.15, two more files hold what the app learned from Open Prices, under the same licences. `labels.json` lists the texts and prices that shops print for these products. `recognition.json` holds the abbreviations and the weights that rank the products. Neither names a contributor, a receipt, a shop address or a date.
+
+`chains.json` counts in which shops the numbers of each producer were seen. The app does not read it. `shop-links.txt` lists the products that have a known page at a shop. Contributors to the four databases above recorded these addresses. Both files are available under ODbL 1.0.
 
 Starting with 0.1.9, the separate `hardware.json` index is derived from [Nudger / open4good](https://nudger.fr/opendata/gtin) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Each entry maps a product code to a brand and description. It contains no receipt data.
 
