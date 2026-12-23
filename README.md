@@ -61,6 +61,6 @@ Starting with 0.1.15, two more files hold what the app learned from Open Prices,
 
 `chains.json` counts in which shops the numbers of each producer were seen. The app does not read it. `shop-links.txt` lists the products that have a known page at a shop. Contributors to the four databases above recorded these addresses. Both files are available under ODbL 1.0.
 
-Starting with 0.1.9, the separate `hardware.json` index is derived from [Nudger / open4good](https://nudger.fr/opendata/gtin) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Each entry maps a product code to a brand and description. It contains no receipt data.
+Starting with 0.1.9, the separate `hardware.json` index is derived from [Nudger / open4good](https://nudger.fr/opendata/gtin) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Starting with 0.1.16, [Open Prices](https://prices.openfoodfacts.org/) and the shop types of [OpenStreetMap](https://www.openstreetmap.org/copyright) help to select its products, under the same licence. Each entry maps a product code to a brand and description. It contains no receipt data.
 
 For help, write to [support@lawin.one](mailto:support@lawin.one). For privacy questions, use [privacy@lawin.one](mailto:privacy@lawin.one). Never include a sign-in code, a private invitation or a picture of a real receipt.
