@@ -17,7 +17,7 @@ These are early-access builds. Make an encrypted backup before upgrading. Check 
 
 ## Connect a device
 
-Open lawin, give the device a name and sign in with the address of your **nebul.** account. Enter the six-digit code sent to your email address and, if enabled, your authenticator code. Shared online services require an invitation for lawin. You can continue without an account and sign in later in **Settings → nebul. account**. An existing private space keeps its own unlock method. Joining a group on a new device requires approval by an authorised member.
+Open lawin, give the device a name and sign in with the address of your **nebul.** account. Enter the six-digit code sent to your email address and, if enabled, your authenticator code. Shared online services are in early access: [ask for lawin](https://nebul.earth/early-access/en?app=lawin). You can continue without an account and sign in later in **Settings → nebul. account**. An existing private space keeps its own unlock method. Joining a group on a new device requires approval by an authorised member.
 
 ### Returning on Android
 
@@ -49,6 +49,8 @@ lawin looks for each product on your device. It uses a printed barcode if there 
 
 When a product has a page, one tap on the picture of its line opens it in your browser. It is nearly always the page of an open product database. From 0.1.15, it is the page of the shop of the purchase for 289 products at Carrefour, 95 at E.Leclerc and 13 at Intermarché. Contributors to Open Food Facts and its sister databases recorded these addresses. Some pages are only suggestions. The site sees the page, your IP address and any active browser session. You can turn off **Product page links** in settings and still identify products offline. Optional Open Food Facts lookups and image requests are controlled separately.
 
+From 0.1.17, a line can show a photograph of its product. lawin asks first. After a yes, it requests each picture from the image archive of Open Food Facts, hosted by Amazon, which sees your IP address and the products shown. Private lines are never requested. You can change your answer in **Settings**.
+
 ## Distribution and sources
 
 This is the distribution repository for [lawin](https://lawin.one) by [nebul.](https://nebul.earth). The application source remains private during early access. Manually started checks here build a reviewed revision in isolated runners. Their results are encrypted for the release owner. The release signing keys stay outside CI.
@@ -57,9 +59,11 @@ The application uses [AGPL-3.0-only](LICENSE). Each public preview includes the 
 
 The separate `products.json` database is derived from [Open Food Facts](https://world.openfoodfacts.org/). Starting with 0.1.12 it also includes [Open Beauty Facts](https://world.openbeautyfacts.org/) and [Open Products Facts](https://world.openproductsfacts.org/), and starting with 0.1.15 [Open Pet Food Facts](https://world.openpetfoodfacts.org/). [Open Prices](https://prices.openfoodfacts.org/) helps to select the products. The database is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with individual records under [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). The matching product directory is recorded in the download. Entries tagged `obf` are from Open Beauty Facts, `opf` from Open Products Facts, `opff` from Open Pet Food Facts, and untagged entries from Open Food Facts.
 
+Starting with 0.1.17, `loose.json` lists fruit, vegetables, bread, meat and other goods that shops sell by weight or by the piece, without a barcode. They are categories of [Open Food Facts](https://world.openfoodfacts.org/), chosen with the prices of [Open Prices](https://prices.openfoodfacts.org/) and available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The numbers of their articles come from [Wikidata](https://www.wikidata.org/), under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
 Starting with 0.1.15, two more files hold what the app learned from Open Prices, under the same licences. `labels.json` lists the texts and prices that shops print for these products. `recognition.json` holds the abbreviations and the weights that rank the products. Neither names a contributor, a receipt, a shop address or a date.
 
-`chains.json` counts in which shops the numbers of each producer were seen. The app does not read it. `shop-links.txt` lists the products that have a known page at a shop. Contributors to the four databases above recorded these addresses. Both files are available under ODbL 1.0.
+`chains.json` counts in which shops the numbers of each producer were seen. The app does not read it. `shop-links.txt` lists the products that have a known page at a shop. Contributors to the four databases above recorded these addresses. Both files are available under ODbL 1.0. Starting with 0.1.17, `photos.txt` gives the place of the photograph of each product in the [public image archive](https://registry.opendata.aws/openfoodfacts-images/), under the same licence. The photographs belong to the contributors, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 Starting with 0.1.9, the separate `hardware.json` index is derived from [Nudger / open4good](https://nudger.fr/opendata/gtin) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Starting with 0.1.16, [Open Prices](https://prices.openfoodfacts.org/) and the shop types of [OpenStreetMap](https://www.openstreetmap.org/copyright) help to select its products, under the same licence. Each entry maps a product code to a brand and description. It contains no receipt data.
 
