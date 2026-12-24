@@ -203,11 +203,19 @@ jobs:
             grep -q 'not our ref' "$tmp/fetch.log" && echo '::error::Push this commit to the source repository first'
             exit 1
           fi
-          # One suite updates from the previous release. The newest description of a release names its revision.
-          previous='' named='\[previous\][^[]*revision = "([0-9a-f]{40})"'
+          # One suite updates from the release that people have: the newest described one below the version of
+          # this commit. released() of the shard driver has the same rule.
+          previous='' version='' named=$'(^|\n)revision = "([^"\n]*)"'
+          # Bash 5.2 of the runners ends at a missing file, even in a condition.
+          if [ -e package.json ] && [[ $(< package.json) =~ \"version\":\ \"([0-9.]+)\" ]] 2> /dev/null; then version=${BASH_REMATCH[1]}; fi
           for file in $(ls ops/releases/*.toml 2> /dev/null | sort -V); do
-            if [[ $(< "$file") =~ $named ]]; then previous=${BASH_REMATCH[1]}; fi
+            described=${file##*/} described=${described%.toml}
+            if [ "$described" = "$version" ]; then break; fi
+            if [[ $(printf '%s\n' "$version" "$described" | sort -V) != "$described"$'\n'* ]]; then break; fi
+            previous=''
+            if [[ $(< "$file") =~ $named ]]; then previous=${BASH_REMATCH[2]}; fi
           done
+          if ! [[ $previous =~ ^[0-9a-f]{40}$ ]]; then previous=''; fi
           if [ -n "$previous" ]; then
             if ! {
               git fetch --quiet --no-tags --depth 1 git@github.com:moukrea/lawin-src.git "$previous" &&
