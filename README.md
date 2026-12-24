@@ -51,6 +51,8 @@ When a product has a page, one tap on the picture of its line opens it in your b
 
 From 0.1.17, a line can show a photograph of its product. lawin asks first. After a yes, it requests each picture from the image archive of Open Food Facts, hosted by Amazon, which sees your IP address and the products shown. Private lines are never requested. You can change your answer in **Settings**.
 
+From 0.1.18, goods sold loose can show a photograph too. It comes from Wikimedia Commons, which sees your IP address and the goods shown. lawin asks before the first request, even if you already said yes to the photographs above, and **Settings** has a separate switch.
+
 ## Distribution and sources
 
 This is the distribution repository for [lawin](https://lawin.one) by [nebul.](https://nebul.earth). The application source remains private during early access. Manually started checks here build a reviewed revision in isolated runners. Their results are encrypted for the release owner. The release signing keys stay outside CI.
@@ -63,7 +65,7 @@ Starting with 0.1.17, `loose.json` lists fruit, vegetables, bread, meat and othe
 
 Starting with 0.1.15, two more files hold what the app learned from Open Prices, under the same licences. `labels.json` lists the texts and prices that shops print for these products. `recognition.json` holds the abbreviations and the weights that rank the products. Neither names a contributor, a receipt, a shop address or a date.
 
-`chains.json` counts in which shops the numbers of each producer were seen. The app does not read it. `shop-links.txt` lists the products that have a known page at a shop. Contributors to the four databases above recorded these addresses. Both files are available under ODbL 1.0. Starting with 0.1.17, `photos.txt` gives the place of the photograph of each product in the [public image archive](https://registry.opendata.aws/openfoodfacts-images/), under the same licence. The photographs belong to the contributors, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+`chains.json` counts in which shops the numbers of each producer were seen. The app does not read it. `shop-links.txt` lists the products that have a known page at a shop. Contributors to the four databases above recorded these addresses. Both files are available under ODbL 1.0. Starting with 0.1.17, `photos.txt` gives the place of the photograph of each product in the [public image archive](https://registry.opendata.aws/openfoodfacts-images/), under the same licence. The photographs belong to the contributors, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Starting with 0.1.18, `loose-photos.json` gives the address, the author and the licence of a photograph of [Wikimedia Commons](https://commons.wikimedia.org/) for goods sold without a barcode.
 
 Starting with 0.1.9, the separate `hardware.json` index is derived from [Nudger / open4good](https://nudger.fr/opendata/gtin) and is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Starting with 0.1.16, [Open Prices](https://prices.openfoodfacts.org/) and the shop types of [OpenStreetMap](https://www.openstreetmap.org/copyright) help to select its products, under the same licence. Each entry maps a product code to a brand and description. It contains no receipt data.
 
