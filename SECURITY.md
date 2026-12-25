@@ -22,6 +22,14 @@ Check for two successful signature verifications and an explicit OK for the inst
 
 The site receives the IP address and app version on each check. Downloads contact GitHub and its storage network only on request. No invitation, financial record or account credential is needed for either step. The device verifies what it receives. A provider could still delay an announcement.
 
+## Installing an update on Linux
+
+No helper of lawin runs as root, and no shell reads a command of an update. Nothing installs without the password window of your own system. lawin does not see what you type there.
+
+From version 0.1.21 on, **Mettre à jour** can install the package that lawin has checked. lawin puts a copy into a memory file that the kernel seals, checks the signed size and SHA-256 on that copy, then asks the system to run one of two fixed commands on it. The system's window names `/usr/bin/dpkg` or `/usr/bin/rpm`, and lawin says so before it opens. In any doubt, lawin opens the package in your software manager instead, as before.
+
+The seal protects the package that you approve: a program that changes the downloaded file while you type changes nothing. It does not protect you from another program that opens a password window of its own. Only type your password right after you have pressed **Mettre à jour**, in a window that names `dpkg` or `rpm`.
+
 ## Android's web view
 
 From version 0.1.19 on, lawin's own web view on Android has no access to the network. Up to 0.1.18, Android's web view asked Google (`content-autofill.googleapis.com`) by itself what kind of fields a form of lawin has. Google saw the IP address, the time and hashes of the form and its fields. What you typed was not part of the request, according to the source code of Chromium. Other apps and Android's own services are not covered.
