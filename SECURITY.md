@@ -22,6 +22,10 @@ Check for two successful signature verifications and an explicit OK for the inst
 
 The site receives the IP address and app version on each check. Downloads contact GitHub and its storage network only on request. No invitation, financial record or account credential is needed for either step. The device verifies what it receives. A provider could still delay an announcement.
 
+## Android's web view
+
+From version 0.1.19 on, lawin's own web view on Android has no access to the network. Up to 0.1.18, Android's web view asked Google (`content-autofill.googleapis.com`) by itself what kind of fields a form of lawin has. Google saw the IP address, the time and hashes of the form and its fields. What you typed was not part of the request, according to the source code of Chromium. Other apps and Android's own services are not covered.
+
 ## Checking the alternative account download
 
 The lawin section of your [nebul. account](https://nebul.earth/account) uses a separate signing identity. For trial packages from version 0.1.1, the signed list is `canary.json`. Under **Verify downloads**, download the list and its matching `canary.sig`. Obtain [the public key](lawin-canary.pub) independently from this repository. Save the raw key file alongside the list and signature. With OpenSSL 3, run
