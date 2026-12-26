@@ -8,15 +8,15 @@ on:
   workflow_dispatch:
     inputs:
       sha:
-        description: Exact 40-character commit of lawin-src, the tip of main except for suites
+        description: Exact 40-character commit of lawin-src, the tip of main except for suites and taps
         required: true
         type: string
       platform:
-        description: One platform, all five, or the checks and test suites of any commit
+        description: One platform, all five, or for any commit the test suites or the trial of the taps
         required: true
         type: choice
         default: all
-        options: [all, linux, android, windows, macos, ios, suites]
+        options: [all, linux, android, windows, macos, ios, suites, taps]
       desktop_image:
         description: Standard Apple Silicon image for the macOS desktop job
         type: choice
@@ -63,14 +63,14 @@ jobs:
           target = os.environ['PLATFORM']
           plan = [{'platform':k, 'runner':v} for k,v in names.items() if target in ('all',k)]
           shards = list(range(1, 9)) if target == 'suites' else []
-          if not plan and not shards:
+          if not plan and not shards and target != 'taps':
               raise SystemExit('Unknown target')
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               print('runners='+json.dumps({'include':plan}),file=out)
               print('shards='+json.dumps(shards),file=out)
   native:
     name: ${{ matrix.platform }}
-    if: inputs.platform != 'suites'
+    if: inputs.platform != 'suites' && inputs.platform != 'taps'
     needs: plan
     environment: private-inputs
     permissions: {}
@@ -288,16 +288,111 @@ jobs:
           retention-days: 1
           compression-level: 0
 
+  # Why does the iPhone simulator sometimes lose a tap? It builds nothing that is released, so it takes any commit, like the suites.
+  taps:
+    name: taps
+    if: inputs.platform == 'taps'
+    needs: plan
+    environment: private-inputs
+    permissions: {}
+    runs-on: ${{ inputs.simulator_image }}
+    timeout-minutes: 110
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_INCREMENTAL: '0'
+      CARGO_TERM_COLOR: never
+      RUSTUP_TOOLCHAIN: '1.91.1'
+      LAW_PLATFORM: taps
+      LAW_REVISION: ${{ inputs.sha }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch the commit of the trial and discard the read key
+        env:
+          READ_KEY: ${{ secrets.SOURCE_READ_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$READ_KEY"
+          tmp=$(mktemp -d)
+          trap 'rm -- "$tmp/key" "$tmp/hosts" "$tmp/fetch.log"; rmdir "$tmp"' EXIT
+          (umask 077; printf '%s\n' "$READ_KEY" > "$tmp/key")
+          unset READ_KEY
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$tmp/hosts"
+          export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$tmp/hosts' -i '$tmp/key'"
+          if ! {
+            git init --quiet . &&
+            git fetch --quiet --no-tags --depth 1 git@github.com:moukrea/lawin-src.git "$LAW_REVISION" &&
+            git checkout --quiet --detach FETCH_HEAD
+          } > "$tmp/fetch.log" 2>&1; then
+            echo '::error::Source fetch failed'
+            grep -q 'Permission denied' "$tmp/fetch.log" && echo '::error::Check the source read key'
+            grep -q 'Host key verification' "$tmp/fetch.log" && echo '::error::Verify the GitHub host key'
+            grep -q 'not our ref' "$tmp/fetch.log" && echo '::error::Push this commit to the source repository first'
+            exit 1
+          fi
+      - name: Check revision before building
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$LAW_REVISION"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - name: Fetch the crates of the trial and discard the read key
+        env:
+          READ_KEY: ${{ secrets.NEBUL_SRC_READ_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$READ_KEY"
+          tmp=$(mktemp -d)
+          if [ "$RUNNER_OS" = Windows ]; then tmp=$(cygpath -m "$tmp"); fi
+          key="$tmp/key"
+          trap 'rm -- "$key" "$tmp/hosts" "$tmp/fetch.log"; rmdir "$tmp"' EXIT
+          printf '%s\n' "$READ_KEY" > "$key"
+          unset READ_KEY
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$tmp/hosts"
+          export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile='$tmp/hosts' -i '$key'"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=url.git@github.com:moukrea/nebul-src.insteadOf GIT_CONFIG_VALUE_0=https://github.com/moukrea/nebul-src
+          if ! cargo fetch --locked > "$tmp/fetch.log" 2>&1; then
+            echo '::error::Locked dependency fetch failed'
+            grep -q 'Permission denied' "$tmp/fetch.log" && echo '::error::Check the shared read key'
+            grep -q 'Host key verification' "$tmp/fetch.log" && echo '::error::Verify the GitHub host key'
+            grep -q 'lock file' "$tmp/fetch.log" && echo '::error::Check the lock file'
+            exit 1
+          fi
+          echo 'CARGO_NET_OFFLINE=true' >> "$GITHUB_ENV"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.11.0'
+          package-manager-cache: false
+      - name: Try the taps and seal the results
+        env:
+          REVIEW_RECIPIENT: ${{ vars.REVIEW_RECIPIENT }}
+        run: python scripts/ci/native.py
+      - name: Keep only encrypted review results for one day
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lawin-taps-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/review.age
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
   verdict:
-    needs: [plan, native, suites]
+    needs: [plan, native, suites, taps]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
       - env:
           PLATFORM: ${{ inputs.platform }}
-          RESULTS: ${{ needs.plan.result }} ${{ needs.native.result }} ${{ needs.suites.result }}
+          RESULTS: ${{ needs.plan.result }} ${{ needs.native.result }} ${{ needs.suites.result }} ${{ needs.taps.result }}
         run: |
-          expected='success success skipped'
-          if [ "$PLATFORM" = suites ]; then expected='success skipped success'; fi
+          expected='success success skipped skipped'
+          if [ "$PLATFORM" = suites ]; then expected='success skipped success skipped'; fi
+          if [ "$PLATFORM" = taps ]; then expected='success skipped skipped success'; fi
           test "$RESULTS" = "$expected"
