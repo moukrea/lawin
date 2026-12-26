@@ -1,42 +1,42 @@
 {
   "apk": {
     "android-aarch64": {
-      "file": "lawin-v0.1.23-android-aarch64.apk",
-      "sha256": "36d654915d56fccdf895614c3e20971ef49b2c85f09306feda90371f50f312c8",
-      "size": 48611594
+      "file": "lawin-v0.1.24-android-aarch64.apk",
+      "sha256": "597cff0c03ef3a49a8ff7fe6807d3ea2f5f4d804731ad4e7eb37e95cb75d5d40",
+      "size": 48619786
     }
   },
   "channel": "canary",
   "deb": {
     "linux-x86_64": {
-      "file": "lawin-v0.1.23-linux-x86_64.deb",
-      "sha256": "50e9fc32c4b76c0acf49f403d781c9e941600dcf7cd8bd2ba72aac11dbf0d065",
-      "size": 48455900
+      "file": "lawin-v0.1.24-linux-x86_64.deb",
+      "sha256": "a1d9b33b5a058e97d640816adecf2a090a8677b8128381c2c406533042d197ca",
+      "size": 48450650
     }
   },
   "dmg": {
     "macos-aarch64": {
-      "file": "lawin-v0.1.23-macos-aarch64-adhoc.dmg",
-      "sha256": "6676386736659f053e4398c6c8802d05406674317ad0efbdce61011a03ec9b17",
-      "size": 49215607
+      "file": "lawin-v0.1.24-macos-aarch64-adhoc.dmg",
+      "sha256": "607330ae7f24bd774723b49632540ab3e621056afaba4191781ceb1415115bf1",
+      "size": 49216510
     }
   },
-  "lawin": "lawin-v0.1.23",
+  "lawin": "lawin-v0.1.24",
   "nsis": {
     "windows-x86_64": {
-      "file": "lawin-v0.1.23-windows-x86_64-unsigned.exe",
-      "sha256": "3c0469fc136a38ff7ffd546d8481036f3a490845202dea3e73b7181507e79dbd",
-      "size": 45522129
+      "file": "lawin-v0.1.24-windows-x86_64-unsigned.exe",
+      "sha256": "c7fb47d5b676c0a93fa9ca9e30cecd4ab626c7b89ab8400164f7fc7507deb788",
+      "size": 45515593
     }
   },
   "page": "https://lawin.one/",
-  "releaseSource": "0961d5910b2438725d5fd7a93d6b9137833cf416",
+  "releaseSource": "ffa09d6670322e92d613b9f447b73177f0c852b6",
   "repository": "moukrea/lawin",
   "rpm": {
     "linux-x86_64": {
-      "file": "lawin-v0.1.23-linux-x86_64.rpm",
-      "sha256": "c69f30fd8b815ab738aa896bbba919215d3ba799a1a60297cc89134b79742edc",
-      "size": 48455366
+      "file": "lawin-v0.1.24-linux-x86_64.rpm",
+      "sha256": "c4522bf747c4741cd10c645558c9daf06f45288f3b183907e855d4d3008620f0",
+      "size": 48450557
     }
   },
   "schema": 1,
